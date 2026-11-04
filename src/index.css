@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Security POC Hub design tokens */
+@theme {
+  --color-void: #0B1220;
+  --color-panel: #111A2B;
+  --color-line: #1E2A3F;
+  --color-signal: #22D3EE;
+  --color-teal: #2DD4BF;
+  --color-amber: #F59E0B;
+  --color-alert: #F43F5E;
+  /* Lighter greys than Tailwind defaults so small text meets WCAG AA contrast */
+  --color-slate-500: #8494ab;
+  --color-slate-600: #7f8fa6;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  @apply bg-void text-slate-200 font-sans antialiased;
+}
