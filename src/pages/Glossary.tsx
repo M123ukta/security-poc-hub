@@ -5,7 +5,7 @@ import { SectionHeading } from '../components/ui/Section'
 import { glossary } from '../data/glossary'
 import type { GlossaryCategory } from '../data/glossary'
 
-const categories: ('All' | GlossaryCategory)[] = ['All', 'Deception', 'Application security', 'Infrastructure', 'Operations']
+const categories: ('All' | GlossaryCategory)[] = ['All', 'Deception', 'Application security', 'Infrastructure', 'Container security', 'DevSecOps', 'Operations']
 
 export default function Glossary() {
   const [query, setQuery] = useState('')
@@ -37,7 +37,7 @@ export default function Glossary() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search, e.g. state, CSRF, drift"
+            placeholder="Search, e.g. state, CSRF, SAST, CVE"
             className="w-full rounded-lg border border-line bg-panel py-2.5 pl-9 pr-3 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-signal"
           />
         </label>

@@ -1,4 +1,4 @@
-export type GlossaryCategory = 'Deception' | 'Application security' | 'Infrastructure' | 'Operations'
+export type GlossaryCategory = 'Deception' | 'Application security' | 'Infrastructure' | 'Container security' | 'DevSecOps' | 'Operations'
 
 export interface GlossaryTerm {
   term: string
@@ -10,8 +10,80 @@ export interface GlossaryTerm {
 
 const HT = '/cases/honeytoken?section='
 const CD = '/cases/config-drift?section='
+const SAST = '/cases/sast?section='
+const TRIVY = '/cases/container-scanning?section='
 
 export const glossary: GlossaryTerm[] = [
+  {
+    term: 'Static Application Security Testing (SAST)',
+    category: 'Application security',
+    short: 'A testing method that analyzes source code or related artifacts without executing the application, looking for patterns that may indicate security defects.',
+    example: 'The Semgrep case file demonstrates how a rule can flag SQL query construction for developer review.',
+    links: [{ label: 'SAST briefing', to: SAST + 'briefing' }, { label: 'Interactive code lab', to: SAST + 'lab' }],
+  },
+  {
+    term: 'Semgrep',
+    category: 'Application security',
+    short: 'A code analysis tool that applies rules to source code and can produce structured findings for review or CI/CD workflows.',
+    example: 'The case file accepts a Semgrep JSON report generated locally from the existing demo-payments-service repository.',
+    links: [{ label: 'Semgrep report lab', to: SAST + 'reports' }],
+  },
+  {
+    term: 'SQL injection',
+    category: 'Application security',
+    short: 'A vulnerability that can occur when untrusted input is incorporated into SQL syntax instead of being handled as data.',
+    example: 'The SAST code lab compares unsafe string concatenation with a parameterized query.',
+    links: [{ label: 'Code comparison', to: SAST + 'lab' }],
+  },
+  {
+    term: 'CWE (Common Weakness Enumeration)',
+    category: 'Application security',
+    short: 'A community-developed list of common software and hardware weakness types. CWE identifiers describe classes of weaknesses, not individual vulnerability disclosures.',
+    example: 'A Semgrep finding may include CWE metadata such as CWE-89 for SQL injection.',
+    links: [{ label: 'SAST report lab', to: SAST + 'reports' }],
+  },
+  {
+    term: 'Container image',
+    category: 'Container security',
+    short: 'A packaged filesystem and metadata used as the template for creating containers. It can include application code, dependencies and operating-system packages.',
+    example: 'The Trivy case explains why a payment-service image must be checked even when its own source code is secure.',
+    links: [{ label: 'Image layers', to: TRIVY + 'layers' }],
+  },
+  {
+    term: 'Trivy',
+    category: 'Container security',
+    short: 'An open-source security scanner that can inspect container images and other targets for supported vulnerabilities and configuration issues.',
+    example: 'The case file accepts a Trivy JSON report generated locally for the existing demo-payments-service image.',
+    links: [{ label: 'Trivy report lab', to: TRIVY + 'reports' }],
+  },
+  {
+    term: 'CVE (Common Vulnerabilities and Exposures)',
+    category: 'Container security',
+    short: 'A publicly catalogued identifier for a disclosed cybersecurity vulnerability.',
+    example: 'Trivy reports can include CVE identifiers associated with vulnerable packages in an image.',
+    links: [{ label: 'Container scan report lab', to: TRIVY + 'reports' }],
+  },
+  {
+    term: 'CVSS (Common Vulnerability Scoring System)',
+    category: 'Container security',
+    short: 'A framework for communicating the technical severity characteristics of vulnerabilities. A score does not alone determine risk in a particular environment.',
+    example: 'A Trivy report may include CVSS information where the vulnerability source provides it.',
+    links: [{ label: 'Container scan briefing', to: TRIVY + 'briefing' }],
+  },
+  {
+    term: 'Base image',
+    category: 'Container security',
+    short: 'The starting image used to build another container image. Its operating-system packages and libraries are inherited by the resulting image unless changed.',
+    example: 'Updating an outdated base image can remediate vulnerabilities inherited by demo-payments-service.',
+    links: [{ label: 'Image layers', to: TRIVY + 'layers' }],
+  },
+  {
+    term: 'DevSecOps',
+    category: 'DevSecOps',
+    short: 'An approach that integrates security practices into development and operations workflows rather than treating security as a final-stage review.',
+    example: 'SAST can run during code review, while container image scanning can run before an image is released.',
+    links: [{ label: 'SAST workflow', to: SAST + 'workflow' }, { label: 'Trivy workflow', to: TRIVY + 'workflow' }],
+  },
   {
     term: 'Honeytoken',
     category: 'Deception',

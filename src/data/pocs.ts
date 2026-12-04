@@ -14,7 +14,7 @@ export interface PocSummary {
   stack: string[]
 }
 
-// Content only, no layout. Every statement here comes from the Phase 1 audit.
+// Case summaries and evidence states. Educational scanner cases are explicitly labelled as simulations.
 export const pocs: PocSummary[] = [
   {
     code: 'CASE 01',
@@ -43,5 +43,31 @@ export const pocs: PocSummary[] = [
     statusLabel: 'Demonstrated locally',
     statusNote: 'Three scenarios run on a local lab. GitLab CI job is configured; scheduled runs not yet evidenced.',
     stack: ['Terraform', 'Docker', 'Bash', 'Python', 'GitLab CI'],
+  },
+  {
+    code: 'CASE 03',
+    name: 'Static Application Security Testing',
+    route: '/cases/sast',
+    category: 'Application security · Secure SDLC',
+    tagline: 'Find potentially unsafe code patterns while developers can still fix them.',
+    problem: 'Security defects in source code can reach later testing or production if they are not identified during development.',
+    detection: 'Semgrep evaluates source code against security rules and emits structured findings. This case file includes an educational code lab and an importer for genuine Semgrep JSON reports.',
+    status: 'simulation',
+    statusLabel: 'Interactive learning case',
+    statusNote: 'Browser demonstration and JSON report importer are available. No live Semgrep scan is executed by GitHub Pages.',
+    stack: ['Semgrep', 'SAST', 'Python', 'JSON', 'DevSecOps'],
+  },
+  {
+    code: 'CASE 04',
+    name: 'Container Image Vulnerability Scanning',
+    route: '/cases/container-scanning',
+    category: 'Container security · Supply chain',
+    tagline: 'Inspect operating-system packages and application dependencies before an image is deployed.',
+    problem: 'Container images can inherit known vulnerabilities from base images and third-party packages even when application code is secure.',
+    detection: 'Trivy scans an authorized container image and reports supported vulnerabilities. This case file includes an educational image walkthrough and an importer for genuine Trivy JSON reports.',
+    status: 'simulation',
+    statusLabel: 'Interactive learning case',
+    statusNote: 'Browser demonstration and JSON report importer are available. No live Docker or Trivy scan is executed by GitHub Pages.',
+    stack: ['Trivy', 'Docker', 'CVE', 'JSON', 'DevSecOps'],
   },
 ]

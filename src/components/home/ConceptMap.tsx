@@ -35,12 +35,14 @@ const stages: Stage[] = [
     icon: Radar,
     question: 'How do we notice something is wrong?',
     learning:
-      'Detection means noticing when reality differs from what should be happening: a decoy key being used, or a server whose settings no longer match the plan.',
+      'Detection means noticing when reality differs from what should be happening: a decoy key being used, a server setting changing, risky code being introduced, or a vulnerable package appearing in an image.',
     engineer:
-      'Honeytoken: Canarytokens records the AWS API call and emails an alert. Drift: terraform plan refreshes real Docker state; drift_report.py compares it with the code plus a docker inspect inventory and exits 2 on drift.',
+      'Honeytoken: Canarytokens records the AWS API call and emails an alert. Drift: terraform plan refreshes real Docker state; drift_report.py compares it with the code plus a docker inspect inventory and exits 2 on drift. The SAST and container-scanning case files explain Semgrep and Trivy detection using labelled examples and imported reports.',
     coverage: [
       { poc: 'Honeytoken', text: 'Alert received after sts get-caller-identity', evidence: 'verified' },
       { poc: 'Config Drift', text: 'Deleted container detected (Scenario 3 report)', evidence: 'verified' },
+      { poc: 'SAST · Semgrep', text: 'Potential unsafe code pattern in the interactive example', evidence: 'simulation' },
+      { poc: 'Container scan · Trivy', text: 'Illustrative image findings; real JSON reports can be imported', evidence: 'simulation' },
     ],
   },
   {

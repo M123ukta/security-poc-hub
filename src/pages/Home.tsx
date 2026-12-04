@@ -20,9 +20,9 @@ const reportExcerpt = [
 ]
 
 const stats = [
-  { n: '02', label: 'Case files open' },
+  { n: '04', label: 'Case files in the hub' },
+  { n: '02', label: 'Locally demonstrated POCs' },
   { n: '03', label: 'Drift scenarios reproduced' },
-  { n: '01', label: 'Decoy credential (HT-001)' },
   { n: '00', label: 'Production systems: lab only' },
 ]
 
@@ -36,6 +36,7 @@ const approach = [
 const stack = [
   { group: 'Honeytoken POC', items: ['Python', 'Flask', 'Flask-WTF', 'SQLite', 'Canarytokens', 'AWS CLI (trigger test)'] },
   { group: 'Config Drift POC', items: ['Terraform 1.17', 'kreuzwerker/docker 3.9', 'Docker', 'Bash', 'Python', 'GitLab CI'] },
+  { group: 'Scanner learning cases', items: ['Semgrep SAST', 'Trivy', 'CVE triage', 'JSON report import'] },
   { group: 'This website', items: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GitHub Pages'] },
 ]
 
@@ -80,8 +81,8 @@ export default function Home() {
             </h1>
             <p className="mt-6 max-w-xl text-lg text-slate-300">
               {mode === 'learning'
-                ? 'Step inside two real security experiments. See what went wrong, how it was spotted, and how things were put right, explained without assuming any security background.'
-                : 'Two working proofs-of-concept: credential-exposure detection with a Canarytoken, and Terraform-based drift detection and recovery on Docker. Real code, real failures, sanitized evidence.'}
+                ? 'Explore two locally demonstrated security experiments and two interactive scanner case files. See how risks are detected, investigated and addressed, with explanations that do not assume a security background.'
+                : 'Two working local proofs-of-concept: credential-exposure detection with a Canarytoken, and Terraform-based drift detection and recovery on Docker. Two additional learning cases explain Semgrep SAST and Trivy image scanning, with JSON report import. Real evidence is labelled separately from simulations.'}
             </p>
             <p className="mt-4 font-mono text-sm text-slate-500">
               Explore the attack · Understand the detection · Learn the recovery
